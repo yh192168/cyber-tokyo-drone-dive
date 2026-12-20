@@ -1,142 +1,96 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101b35">
-<title>MAGICAL KINGDOM｜席替え</title>
+<meta name="theme-color" content="#101a2e">
+<title>THE ENCHANTED KINGDOM｜MAGICAL SEATING</title>
 <style>
-:root{--navy:#101b35;--ink:#fff8e8;--gold:#f6d98b;--blue:#9edcf3;--rose:#f4a9b5;--glass:rgba(12,24,48,.76)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
-body{font-family:ui-rounded,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink);background:var(--navy)}
-button{font:inherit;color:inherit;cursor:pointer}
-#scene{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#101b35 0%,#253e69 48%,#e4a77f 100%)}
-.sky-glow{position:absolute;width:70vw;height:70vw;left:15vw;top:-44vw;border-radius:50%;background:radial-gradient(circle,#ffe8b2aa 0,transparent 68%);filter:blur(12px)}
-.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffe9b6 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,38px 51px;opacity:.55;animation:twinkle 4s ease-in-out infinite alternate}
-@keyframes twinkle{to{opacity:.22;transform:translateY(8px)}}
-.firework{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff4c9;box-shadow:0 0 0 2px #ffe9b455,0 0 35px 13px #ffd77c99;animation:burst 3.8s ease-out infinite}
-.firework.f1{top:17%;left:17%}.firework.f2{top:24%;right:17%;animation-delay:1.4s}.firework.f3{top:9%;left:72%;animation-delay:2.5s}
-@keyframes burst{0%,100%{opacity:0;transform:scale(.2)}15%{opacity:1;transform:scale(1)}45%{opacity:.8;transform:scale(1.6)}70%{opacity:0;transform:scale(2.2)}}
-.castle-wrap{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(54vw,660px);height:min(55vh,500px);filter:drop-shadow(0 18px 22px #09132988);transition:transform 1s}
-.castle{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:70%;height:57%;background:linear-gradient(90deg,#9eabc1,#f5e9d2 48%,#a9b7ce);clip-path:polygon(0 100%,0 47%,13% 47%,13% 22%,23% 22%,23% 42%,34% 42%,34% 0,43% 0,43% 30%,57% 30%,57% 0,66% 0,66% 42%,78% 42%,78% 20%,88% 20%,88% 47%,100% 47%,100% 100%)}
-.castle:before{content:"";position:absolute;inset:12% 10% 0;background:repeating-linear-gradient(90deg,transparent 0 13%,#6f809c 13.5% 14.5%,transparent 15% 26%);opacity:.5}
-.tower{position:absolute;bottom:49%;left:50%;transform:translateX(-50%);width:13%;height:40%;background:linear-gradient(90deg,#a9b5c8,#fff0d6,#9ba9c0);clip-path:polygon(0 100%,0 26%,50% 0,100% 26%,100% 100%)}
-.tower:after{content:"";position:absolute;left:48%;top:-8%;height:22%;width:4px;background:#f7d58b}
-.flag{position:absolute;left:52%;top:-2%;width:24px;height:14px;background:#b95e70;clip-path:polygon(0 0,100% 20%,0 100%)}
-.castle-window{position:absolute;bottom:18%;left:45%;width:10%;height:18%;border-radius:50% 50% 0 0;background:#38516e;border:4px solid #fff0d6}
-.hill{position:absolute;bottom:-14%;left:-20%;width:140%;height:30%;border-radius:50% 50% 0 0;background:linear-gradient(#527d78,#1c4b4d);z-index:-1}
-.path{position:absolute;bottom:-5%;left:50%;transform:translateX(-50%);width:26%;height:26%;background:linear-gradient(90deg,#d2b99a,#f5dfbd,#c4a988);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);z-index:-1}
-#world-label{position:absolute;top:13%;left:0;right:0;text-align:center;letter-spacing:.38em;font-size:clamp(10px,1.1vw,15px);color:#fff0c8;text-shadow:0 2px 12px #08152d}
-#hud{position:fixed;inset:22px 26px auto;display:flex;justify-content:space-between;align-items:flex-start;z-index:5;pointer-events:none}
-.brand{font-family:Georgia,serif;letter-spacing:.2em;font-size:clamp(11px,1.15vw,16px);color:var(--gold)}
-#status{font-family:Georgia,serif;font-size:clamp(20px,2.5vw,38px);margin-top:8px;text-shadow:0 3px 18px #0a153b}
-#count{font-size:13px;letter-spacing:.14em;margin-top:8px;color:#f7dfae}
-#count b{font-size:23px;color:#fff}
-.controls{display:flex;gap:8px;pointer-events:auto}
-.ctrl{border:1px solid #f3d99a88;background:#10213ccc;padding:10px 15px;border-radius:24px;font-size:12px;backdrop-filter:blur(8px)}
-.ctrl:hover{background:#314b70}
-#lands{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:10px;z-index:4;width:min(94vw,900px);justify-content:center}
-.land{flex:1;min-width:0;text-align:center;padding:10px 6px;border:1px solid #f4dca455;border-radius:14px;background:#0d1b35a8;backdrop-filter:blur(9px);opacity:.68;transition:.4s}
-.land strong{display:block;font-family:Georgia,serif;font-size:clamp(9px,1vw,13px);letter-spacing:.05em}
-.land small{font-size:10px;color:#e8d6b6}
-.land.active{opacity:1;transform:translateY(-8px);border-color:var(--gold);box-shadow:0 0 25px #f5d68b55;background:#243d5ccc}
-#draw-card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);z-index:7;width:min(440px,82vw);padding:28px 26px;text-align:center;border:1px solid #f8dfaa;border-radius:22px;background:linear-gradient(145deg,#203b60f5,#101a35f5);box-shadow:0 25px 90px #050b1dcc,0 0 45px #f6d98b33;opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
-#draw-card.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#draw-card .eyebrow{font-family:Georgia,serif;color:var(--gold);letter-spacing:.3em;font-size:12px}
-#draw-card .seat{font-family:Georgia,serif;font-size:clamp(32px,6vw,54px);margin:12px 0;color:#fff0c8}
-#draw-card .name{font-size:clamp(22px,4vw,34px);font-weight:800;overflow-wrap:anywhere}
-#draw-card .land-name{margin-top:13px;color:#b9d9e7;font-size:13px;letter-spacing:.12em}
-#map-panel{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:#071126eF;backdrop-filter:blur(12px);padding:24px}
-#map-panel.show{display:flex}
-.map-box{width:min(1100px,96vw);max-height:94vh;overflow:auto;border:1px solid #f3d99a88;border-radius:22px;padding:24px;background:linear-gradient(145deg,#1c3556,#101a32);box-shadow:0 20px 90px #0009}
-.map-head{text-align:center;font-family:Georgia,serif;letter-spacing:.25em;color:var(--gold);font-size:clamp(20px,3vw,32px)}
-.map-sub{text-align:center;font-size:11px;letter-spacing:.25em;margin:8px 0 20px;color:#b9d9e7}
-.map-castle{text-align:center;border-bottom:1px solid #e6cf9b55;padding:8px 0 14px;margin-bottom:16px;color:#ffe8b2;letter-spacing:.25em}
-#seat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
-.seat{min-height:65px;border:1px solid #b8d5dc55;border-radius:10px;background:#294360;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;min-width:0}
-.seat .code{font-family:Georgia,serif;color:#f3d99a;font-size:11px}
-.seat .student{font-size:clamp(10px,1.2vw,15px);font-weight:700;overflow-wrap:anywhere;text-align:center}
-.seat.empty{opacity:.18;border-style:dashed}
-.map-actions{display:flex;justify-content:center;gap:10px;margin-top:20px}
-#title{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#08142a77,#08142a99)}
-#title .small{font-family:Georgia,serif;letter-spacing:.45em;color:var(--gold);font-size:clamp(10px,1.3vw,16px)}
-#title h1{font-family:Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:.12em;font-size:clamp(42px,8vw,104px);margin:18px 0 10px;text-shadow:0 6px 35px #050b20}
-#title .jp{letter-spacing:.45em;font-size:clamp(12px,1.5vw,18px);color:#f4dfb5}
-#title p{font-size:clamp(12px,1.2vw,15px);line-height:1.9;color:#f3e8d5;margin:22px 0}
-#start{border:1px solid #fff0c8;background:linear-gradient(120deg,#d5ae68,#f7e5b6,#b98c4c);color:#19233b;border-radius:40px;padding:16px 42px;font-weight:900;letter-spacing:.22em;box-shadow:0 8px 35px #f1d28d55}
-#start:hover{filter:brightness(1.12);transform:translateY(-2px)}
-#footnote{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:10px;color:#ffffff8a;z-index:2;pointer-events:none}
-@media(max-width:650px){#hud{inset:12px 12px auto}.controls{gap:4px}.ctrl{padding:8px;font-size:10px}#lands{bottom:12px;gap:4px}.land{padding:8px 2px}.land small{display:none}.castle-wrap{width:90vw;top:47%}#seat-grid{gap:5px}.seat{min-height:54px}.map-box{padding:14px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--gold:#e9c783;--cream:#fff4dc;--ink:#f8f0df;--navy:#101a2e;--blue:#8fc9d5;--glass:rgba(13,25,43,.78);--line:rgba(240,213,160,.45)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif;color:var(--ink);background:#101a2e}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#world{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#101a31 0%,#283b5b 38%,#b17f70 75%,#253b43 100%)}
+.sky{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 32%,#f8d9a644,transparent 38%),linear-gradient(180deg,#09132755,transparent 58%)}
+.moon{position:absolute;width:110px;height:110px;border-radius:50%;top:9%;right:15%;background:radial-gradient(circle at 38% 35%,#fff6db,#e8c98e 62%,#bd9867);box-shadow:0 0 70px 24px #ffe7b733}
+.cloud{position:absolute;width:330px;height:75px;border-radius:50%;background:#e2d1c055;filter:blur(20px);animation:drift 42s linear infinite}.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}.cloud:before{width:170px;height:95px;left:45px;top:-32px}.cloud:after{width:140px;height:75px;right:28px;top:-18px}.c1{top:28%;left:-350px}.c2{top:17%;left:-600px;animation-delay:-21s;opacity:.5;transform:scale(.7)}@keyframes drift{to{translate:calc(100vw + 1000px) 0}}
+.stars{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#ffe9c0 1px,transparent 1.5px);background-size:91px 91px,147px 147px;background-position:10px 8px,50px 40px;animation:twinkle 5s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.2}}
+#fireworks{position:absolute;inset:0;pointer-events:none}.burst{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff5d6;box-shadow:0 0 0 2px #fff0c566,0 0 26px 10px #f6d68b99;animation:burst 3.8s ease-out infinite}.b1{top:19%;left:17%}.b2{top:13%;right:23%;animation-delay:1.3s}.b3{top:30%;right:10%;animation-delay:2.2s}.b4{top:9%;left:67%;animation-delay:2.9s}@keyframes burst{0%,100%{opacity:0;transform:scale(.1)}15%{opacity:1;transform:scale(1)}55%{opacity:.65;transform:scale(2.3)}75%{opacity:0;transform:scale(3)}}
+#park{position:absolute;inset:0;perspective:900px;transform-style:preserve-3d}
+.castle-shadow{position:absolute;left:50%;bottom:15%;width:min(62vw,760px);height:50%;transform:translateX(-50%);background:radial-gradient(ellipse,#0b1729aa,transparent 68%);filter:blur(22px)}
+.castle{position:absolute;left:50%;bottom:13%;width:min(58vw,700px);height:min(62vh,550px);transform:translateX(-50%);filter:drop-shadow(0 24px 28px #081020aa);transition:transform 1.5s}
+.castle-main{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:58%;height:48%;background:linear-gradient(90deg,#7588a5 0%,#e9e0d2 22%,#fff4df 48%,#b8c5d6 76%,#647b9a);clip-path:polygon(0 100%,0 33%,12% 33%,12% 13%,25% 13%,25% 31%,34% 31%,34% 0,66% 0,66% 31%,75% 31%,75% 13%,88% 13%,88% 33%,100% 33%,100% 100%)}
+.castle-main:after{content:"";position:absolute;inset:20% 4% 0;background:repeating-linear-gradient(90deg,transparent 0 12%,#7186a2aa 12.5% 13.5%,transparent 14% 25%),linear-gradient(0deg,#60748e55,transparent 60%)}
+.tower{position:absolute;bottom:40%;width:12%;height:36%;background:linear-gradient(90deg,#8295b0,#fff0d8 45%,#a6b8cd);clip-path:polygon(0 100%,0 28%,50% 0,100% 28%,100% 100%)}.t1{left:21%}.t2{right:21%;height:31%}.t3{left:43%;bottom:44%;width:14%;height:51%;z-index:2}.spire{position:absolute;left:50%;bottom:86%;transform:translateX(-50%);width:9%;height:25%;background:linear-gradient(90deg,#6c829e,#f8e5c5,#8ca0b9);clip-path:polygon(0 100%,50% 0,100% 100%)}.spire:after{content:"";position:absolute;left:49%;top:-8%;width:2px;height:25%;background:#f7d68c}.flag{position:absolute;top:-5%;left:52%;width:24px;height:12px;background:#b66c77;clip-path:polygon(0 0,100% 25%,0 100%)}
+.window{position:absolute;bottom:18%;width:8%;height:18%;border-radius:50% 50% 0 0;background:linear-gradient(#223f5b,#7196a9);border:4px solid #f4e7ce;z-index:3}.w1{left:25%}.w2{left:46%}.w3{right:25%}.bridge{position:absolute;bottom:-2%;left:50%;transform:translateX(-50%);width:90%;height:14%;border-top:7px solid #d6c6a6;border-radius:50% 50% 0 0}
+.park-wall{position:absolute;bottom:0;left:0;right:0;height:18%;background:linear-gradient(#405c58,#172d34);clip-path:polygon(0 38%,13% 24%,24% 37%,36% 12%,50% 30%,65% 10%,78% 33%,90% 18%,100% 35%,100% 100%,0 100%)}
+.street{position:absolute;bottom:-3%;left:50%;transform:translateX(-50%);width:34%;height:33%;background:linear-gradient(90deg,#9b806c,#e1c7a1 48%,#92735e);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:.86}
+.lamp{position:absolute;bottom:17%;width:5px;height:120px;background:#172a37;box-shadow:0 0 15px #ffe3a8}.lamp:before{content:"";position:absolute;top:-9px;left:-7px;width:19px;height:20px;border-radius:50% 50% 35% 35%;background:#ffe4a1;box-shadow:0 0 28px 12px #f6d58c88}.l1{left:13%}.l2{right:13%}
+#hud{position:fixed;z-index:5;top:22px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;pointer-events:none}.brand{font-size:12px;letter-spacing:.28em;color:var(--gold)}#status{font-size:clamp(18px,2.2vw,30px);margin-top:10px;text-shadow:0 2px 16px #0008}#counter{font:12px Arial,sans-serif;letter-spacing:.16em;color:#f1dcae;margin-top:8px}#counter b{font-size:22px;color:#fff}
+.actions{display:flex;gap:8px;pointer-events:auto}.glass-btn{border:1px solid var(--line);border-radius:2px;padding:10px 15px;background:var(--glass);backdrop-filter:blur(12px);font:12px Arial,sans-serif;letter-spacing:.08em;transition:.2s}.glass-btn:hover{background:#42536a}
+#districts{position:fixed;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:8px;width:min(94vw,960px)}.district{flex:1;text-align:center;padding:10px 5px;background:#101b2dcc;border:1px solid #e9c78355;backdrop-filter:blur(10px);opacity:.62;transition:.4s}.district b{display:block;font-size:11px;letter-spacing:.1em}.district small{font:10px Arial,sans-serif;color:#d9c9aa}.district.active{opacity:1;border-color:var(--gold);box-shadow:0 0 24px #f1d38b33;transform:translateY(-6px)}
+#reveal{position:fixed;z-index:8;left:50%;top:50%;transform:translate(-50%,-50%) scale(.88);width:min(460px,88vw);padding:30px 28px;text-align:center;background:linear-gradient(145deg,#243a57f5,#101a2ff5);border:1px solid #e9d09c;box-shadow:0 24px 90px #000b,0 0 45px #f0d59b33;opacity:0;pointer-events:none;transition:.4s}#reveal.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.32em;color:var(--gold)}#reveal-seat{font-size:48px;color:#f3d99d;margin:13px 0}#reveal-name{font-size:clamp(22px,4vw,34px);font-weight:bold}#reveal-area{font:11px Arial,sans-serif;letter-spacing:.2em;color:#a9d7dc;margin-top:15px}
+#title{position:fixed;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(#09142655,#09142688)}.title-card{padding:30px}.kicker{font:11px Arial,sans-serif;letter-spacing:.55em;color:var(--gold)}h1{font-size:clamp(45px,8vw,100px);font-weight:400;line-height:.98;letter-spacing:.08em;margin:20px 0 14px;text-shadow:0 5px 40px #0009}.subtitle{font-size:clamp(12px,1.5vw,18px);letter-spacing:.35em;color:#f0dfc1}.intro{font:13px/2 Arial,sans-serif;color:#e8ddc9;margin:25px 0 28px}.gold-btn{padding:16px 42px;color:#1b2639;border:1px solid #fff0c9;background:linear-gradient(110deg,#b88c51,#f4dfae,#b98b50);letter-spacing:.24em;font-size:12px;font-weight:bold;box-shadow:0 8px 34px #eacb8155}.gold-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+#map-modal{position:fixed;z-index:15;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#071020ed;backdrop-filter:blur(14px)}#map-modal.show{display:flex}.map-shell{width:min(1160px,97vw);max-height:94vh;overflow:auto;padding:25px;background:linear-gradient(145deg,#243954,#111d32);border:1px solid #d9bd805e;box-shadow:0 25px 90px #000b}.map-title{text-align:center;font-size:clamp(20px,3vw,32px);letter-spacing:.25em;color:var(--gold)}.map-caption{text-align:center;font:10px Arial,sans-serif;letter-spacing:.35em;color:#9bcbd2;margin:8px 0 18px}.map-front{text-align:center;color:#f1d9a6;letter-spacing:.3em;padding:8px;border-top:1px solid #d9bd8055;border-bottom:1px solid #d9bd8055;margin-bottom:14px}#seats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.seat{min-height:70px;border:1px solid #b7cbd077;background:linear-gradient(145deg,#35506a,#21364f);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;min-width:0}.seat .code{font:11px Arial,sans-serif;letter-spacing:.12em;color:#edcf91}.seat .person{font-size:clamp(10px,1.25vw,16px);font-weight:bold;text-align:center;overflow-wrap:anywhere}.seat.empty{visibility:hidden}.seat.female{border-bottom:3px solid #c58d9b}.seat.male{border-bottom:3px solid #79b6c4}.map-note{text-align:center;font:11px/1.7 Arial,sans-serif;color:#d7c9ad;margin-top:15px}.map-buttons{display:flex;justify-content:center;gap:10px;margin-top:18px}
+#pause-cover{position:fixed;z-index:9;inset:0;display:none;align-items:center;justify-content:center;background:#081426aa;backdrop-filter:blur(5px);font-size:28px;letter-spacing:.3em}#pause-cover.show{display:flex}
+@media(max-width:680px){#hud{top:12px;left:12px;right:12px}.brand{font-size:9px}#status{font-size:16px}.actions{gap:4px}.glass-btn{padding:8px;font-size:10px}#districts{bottom:8px;gap:3px}.district{padding:8px 2px}.district b{font-size:8px}.district small{display:none}.castle{width:94vw;height:48vh;bottom:20%}.moon{width:65px;height:65px}#seats{gap:4px}.seat{min-height:55px}.map-shell{padding:12px}.person{line-height:1.25}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="scene">
- <div class="sky-glow"></div><div class="stars"></div><i class="firework f1"></i><i class="firework f2"></i><i class="firework f3"></i>
- <div id="world-label">A KINGDOM OF DREAMS AND WONDER</div>
- <div class="castle-wrap"><div class="hill"></div><div class="path"></div><div class="castle"><div class="castle-window"></div></div><div class="tower"><div class="flag"></div></div></div>
-</div>
-<header id="hud">
- <div><div class="brand">MAGICAL KINGDOM　/　SEATING JOURNEY</div><div id="status">WELCOME TO THE KINGDOM</div><div id="count">GUESTS <b id="done">0</b> / 27</div></div>
- <div class="controls"><button class="ctrl" id="sound">♪ SOUND ON</button><button class="ctrl" id="pause" hidden>一時停止</button><button class="ctrl" id="chart" hidden>座席表</button></div>
-</header>
-<section id="lands">
- <div class="land active"><strong>WORLD BAZAAR</strong><small>はじまりの広場</small></div>
- <div class="land"><strong>ADVENTURE</strong><small>冒険の世界</small></div>
- <div class="land"><strong>WESTERN</strong><small>開拓の世界</small></div>
- <div class="land"><strong>FANTASY</strong><small>夢と魔法の世界</small></div>
- <div class="land"><strong>TOMORROW</strong><small>未来の世界</small></div>
-</section>
-<div id="draw-card"><div class="eyebrow">A MAGICAL SEAT HAS APPEARED</div><div class="seat" id="draw-seat">A1</div><div class="name" id="draw-name"></div><div class="land-name" id="draw-land"></div></div>
-<section id="title"><div class="small">WELCOME TO</div><h1>MAGICAL<br>KINGDOM</h1><div class="jp">夢のパークで、次の席へ。</div><p>城の灯りがともったら、席替えの旅が始まります。<br>27人のゲストを、5つのエリアを巡りながらご案内します。</p><button id="start">ENTER THE PARK</button></section>
-<section id="map-panel"><div class="map-box"><div class="map-head">YOUR MAGICAL SEATING MAP</div><div class="map-sub">THE JOURNEY IS COMPLETE</div><div class="map-castle">✦　CASTLE STAGE / FRONT　✦</div><div id="seat-grid"></div><div class="map-actions"><button class="ctrl" id="close">閉じる</button><button class="ctrl" id="again">もう一度抽選</button></div></div></section>
-<div id="footnote">Original park-inspired visuals · No character artwork or external assets</div>
+<div id="world"><div class="sky"></div><div class="stars"></div><div class="moon"></div><div class="cloud c1"></div><div class="cloud c2"></div><div id="fireworks"><i class="burst b1"></i><i class="burst b2"></i><i class="burst b3"></i><i class="burst b4"></i></div>
+<div id="park"><div class="castle-shadow"></div><div class="castle"><div class="castle-main"><i class="window w1"></i><i class="window w2"></i><i class="window w3"></i><i class="bridge"></i></div><i class="tower t1"></i><i class="tower t2"></i><i class="tower t3"></i><i class="spire"><i class="flag"></i></i></div><div class="park-wall"></div><div class="street"></div><i class="lamp l1"></i><i class="lamp l2"></i></div></div>
+<header id="hud"><div><div class="brand">THE ENCHANTED KINGDOM　·　SEATING EXPERIENCE</div><div id="status">THE PARK IS WAITING FOR YOU</div><div id="counter">GUESTS　<b id="progress">0</b> / 27</div></div><div class="actions"><button class="glass-btn" id="sound">♫ SOUND ON</button><button class="glass-btn" id="pause" hidden>PAUSE</button><button class="glass-btn" id="show-map" hidden>SEATING MAP</button></div></header>
+<nav id="districts"><div class="district active"><b>MAIN STREET</b><small>ワールドバザール</small></div><div class="district"><b>ADVENTURE</b><small>冒険の世界</small></div><div class="district"><b>WESTERN</b><small>開拓の世界</small></div><div class="district"><b>FANTASY</b><small>夢と魔法の世界</small></div><div class="district"><b>TOMORROW</b><small>未来の世界</small></div></nav>
+<section id="title"><div class="title-card"><div class="kicker">A DAY OF MAGIC BEGINS</div><h1>THE<br>ENCHANTED<br>KINGDOM</h1><div class="subtitle">夢の王国へ、ようこそ。</div><p class="intro">城の時計が動き出すと、27人のゲストを迎える旅が始まります。<br>光に導かれながら、ひとつずつ新しい席が決まります。</p><button class="gold-btn" id="enter">ENTER THE KINGDOM</button></div></section>
+<section id="reveal"><div class="eyebrow">YOUR MAGICAL DESTINATION</div><div id="reveal-seat">A1</div><div id="reveal-name"></div><div id="reveal-area"></div></section>
+<section id="map-modal"><div class="map-shell"><div class="map-title">THE KINGDOM · SEATING MAP</div><div class="map-caption">YOUR JOURNEY HAS BEEN COMPLETED</div><div class="map-front">✦　FRONT / CASTLE STAGE　✦</div><div id="seats"></div><div class="map-note">ローズ：女子　／　ブルー：男子<br>横方向の男女交互配置を優先し、過去2回と同じ席を避けています。</div><div class="map-buttons"><button class="glass-btn" id="close-map">CLOSE</button><button class="gold-btn" id="redraw">ANOTHER JOURNEY</button></div></div></section>
+<div id="pause-cover">PAUSED</div>
 <script>
-(()=>{
-"use strict";
-const students=[
-"青山 梢","アルバートソン ジェイコブ","池脇 みこと","今井 詩季","ウォーラー 燈真","遠藤 夕映","大熊 せれな","小田島 律","上形 真歩","上條 みゆ","佐野 結基","篠澤 花奈","鈴木 あかり","鈴木 さくら","瀬古 直諒","瀬戸 美遥","坪山 瑛太","長澤 潤","中田 喜乃","永野 樹","服部 希子","原 優","原島 楓","樋口 悠都","福澤 始恩","古尾谷 円香","柳田 玲美"
-];
+(()=>{"use strict";
+const girls=["青山 梢","池脇 みこと","今井 詩季","遠藤 夕映","大熊 せれな","上形 真歩","上條 みゆ","篠澤 花奈","鈴木 あかり","鈴木 さくら","瀬戸 美遥","中田 喜乃","服部 希子","原島 楓","福澤 始恩","古尾谷 円香","柳田 玲美"];
+const boys=["アルバートソン ジェイコブ","ウォーラー 燈真","小田島 律","佐野 結基","瀬古 直諒","坪山 瑛太","長澤 潤","永野 樹","原 優","樋口 悠都"];
 const seats=["A1","B1","C1","D1","E1","F1","A2","B2","C2","D2","E2","F2","A3","B3","C3","D3","E3","F3","A4","B4","C4","D4","E4","F4","C5","D5","E5"];
-const areas=["WORLD BAZAAR","ADVENTURELAND","WESTERNLAND","FANTASYLAND","TOMORROWLAND"];
-const $=id=>document.getElementById(id);
-let audio=null,muted=false,paused=false,running=false,results={},queue=[],index=0,timer=null;
-function tone(freq,duration=.16,type="sine",volume=.045){if(muted)return;try{audio ||= new (window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
-function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function setArea(n){document.querySelectorAll(".land").forEach((e,i)=>e.classList.toggle("active",i===n))}
-function showDraw(){
- if(index>=queue.length){finish();return}
- while(paused){timer=setTimeout(showDraw,180);return}
- const name=queue[index],seat=seats[index],area=Math.min(4,Math.floor(index/6));
- setArea(area);$("status").textContent=areas[area];$("done").textContent=index;
- $("draw-seat").textContent=seat;$("draw-name").textContent=name;$("draw-land").textContent=areas[area];
- $("draw-card").classList.add("show");tone(440+area*90,.22,"triangle",.06);
- $("castle-wrap").style.transform="translate(-50%,-50%) scale(1.035)";
- timer=setTimeout(()=>{
-  results[seat]=name;$("draw-card").classList.remove("show");$("done").textContent=++index;
-  $("castle-wrap").style.transform="translate(-50%,-50%) scale(1)";
-  tone(660,.2,"sine",.04);
-  if(index<queue.length)timer=setTimeout(showDraw,650);else timer=setTimeout(finish,900);
- },1350);
+// Previous seating charts supplied by the user (2026-12-02 and 2026-10-26).
+const previous=[
+{"A1":"樋口 悠都","B1":"坪山 瑛太","C1":"原 優","D1":"上形 真歩","E1":"原島 楓","F1":"上條 みゆ","A2":"アルバートソン ジェイコブ","B2":"永野 樹","C2":"福澤 始恩","D2":"瀬古 直諒","E2":"長澤 潤","F2":"青山 梢","A3":"古尾谷 円香","B3":"服部 希子","C3":"ウォーラー 燈真","D3":"池脇 みこと","E3":"柳田 玲美","F3":"瀬戸 美遥","A4":"鈴木 さくら","B4":"今井 詩季","C4":"篠澤 花奈","D4":"鈴木 あかり","E4":"佐野 結基","F4":"大熊 せれな","C5":"遠藤 夕映","D5":"中田 喜乃","E5":"小田島 律"},
+{"A1":"長澤 潤","B1":"中田 喜乃","C1":"アルバートソン ジェイコブ","D1":"服部 希子","E1":"佐野 結基","F1":"池脇 みこと","A2":"遠藤 夕映","B2":"坪山 瑛太","C2":"柳田 玲美","D2":"福澤 始恩","E2":"上形 真歩","F2":"鈴木 あかり","A3":"永野 樹","B3":"古尾谷 円香","C3":"瀬古 直諒","D3":"今井 詩季","E3":"大熊 せれな","F3":"小田島 律","A4":"原島 楓","B4":"樋口 悠都","C4":"青山 梢","D4":"原 優","E4":"鈴木 さくら","F4":"篠澤 花奈","C5":"ウォーラー 燈真","D5":"上條 みゆ","E5":"瀬戸 美遥"}
+];
+const areas=["MAIN STREET","ADVENTURELAND","WESTERNLAND","FANTASYLAND","TOMORROWLAND"];
+const $=id=>document.getElementById(id);let audio=null,muted=false,paused=false,running=false,results={},queue=[],idx=0,timer=null,remaining=0;
+const rand=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+function tone(f,d=.18,type="sine",v=.04){if(muted)return;try{audio ||= new(window.AudioContext||window.webkitAudioContext)();if(audio.state==="suspended")audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+function gender(name){return girls.includes(name)?"F":"M"}
+function validPattern(bits){let ff=0,mm=0;for(let i=1;i<bits.length;i++){if(bits[i]===bits[i-1]){if(bits[i]==="F")ff++;else mm++}}return ff===1&&mm===0}
+const patterns=[];for(let mask=0;mask<64;mask++){const b=Array.from({length:6},(_,i)=>(mask&(1<<i))?"F":"M");if(b.filter(x=>x==="F").length===4&&validPattern(b))patterns.push(b)}
+function match(seatGender){
+ const people=rand([...girls,...boys]);const options=people.map(name=>({name,candidates:rand(seats.filter(s=>seatGender[s]===gender(name)&&!previous.some(p=>p[s]===name)))}));
+ if(options.some(x=>!x.candidates.length))return null;
+ options.sort((a,b)=>a.candidates.length-b.candidates.length);
+ const out={};const used=new Set();
+ function dfs(k){if(k===options.length)return true;const p=options[k];for(const s of p.candidates){if(used.has(s))continue;used.add(s);out[s]=p.name;if(dfs(k+1))return true;used.delete(s);delete out[s]}return false}
+ return dfs(0)?out:null;
 }
-function finish(){
- running=false;paused=false;$("status").textContent="THE JOURNEY IS COMPLETE";$("pause").hidden=true;$("chart").hidden=false;
- $("draw-card").classList.remove("show");$("map-panel").classList.add("show");tone(880,.45,"sine",.07);setTimeout(()=>tone(1175,.6,"sine",.05),180);
+function createAssignment(){
+ for(let attempt=0;attempt<3000;attempt++){
+  const sg={};for(let r=1;r<=4;r++){const p=rand(patterns)[0];["A","B","C","D","E","F"].forEach((c,i)=>sg[c+r]=p[i])}
+  // Three-seat final row: male-female-male, the best possible alternating pattern.
+  sg.C5="M";sg.D5="F";sg.E5="M";
+  const out=match(sg);if(out)return out;
+ }
+ throw new Error("条件を満たす座席配置を生成できませんでした。");
 }
-function renderMap(){
- $("seat-grid").innerHTML="";
- seats.forEach(s=>{const d=document.createElement("div");d.className="seat"+(results[s]?"":" empty");const c=document.createElement("span");c.className="code";c.textContent=s;const n=document.createElement("span");n.className="student";n.textContent=results[s]||"—";d.append(c,n);$("seat-grid").append(d)});
-}
-function start(){
- clearTimeout(timer);results={};index=0;paused=false;running=true;queue=shuffle(students);$("done").textContent="0";$("title").style.display="none";$("map-panel").classList.remove("show");$("chart").hidden=true;$("pause").hidden=false;$("pause").textContent="一時停止";$("status").textContent="THE PARK IS OPEN";setArea(0);renderMap();showDraw();
-}
-$("start").addEventListener("click",start);
-$("pause").addEventListener("click",()=>{if(!running)return;paused=!paused;$("pause").textContent=paused?"再開":"一時停止";if(!paused){clearTimeout(timer);showDraw()}});
-$("chart").addEventListener("click",()=>{$("map-panel").classList.add("show");renderMap()});
-$("close").addEventListener("click",()=>$("map-panel").classList.remove("show"));
-$("again").addEventListener("click",()=>{$("map-panel").classList.remove("show");start()});
-$("sound").addEventListener("click",()=>{muted=!muted;$("sound").textContent=muted?"♪ SOUND OFF":"♪ SOUND ON";if(!muted)tone(660)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("map-panel").classList.remove("show");if(e.key.toLowerCase()==="f"&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
+function renderMap(){const root=$("seats");root.innerHTML="";seats.forEach(s=>{const n=results[s];const el=document.createElement("div");el.className="seat"+(n?" "+(gender(n)==="F"?"female":"male"):"");const c=document.createElement("span");c.className="code";c.textContent=s;const p=document.createElement("span");p.className="person";p.textContent=n||"—";el.append(c,p);root.append(el)})}
+function areaFor(i){return areas[Math.min(4,Math.floor(i/6))]}
+function district(n){document.querySelectorAll(".district").forEach((el,i)=>el.classList.toggle("active",i===n))}
+function reveal(){if(paused)return;if(idx>=queue.length){finish();return}const seat=seats[idx],name=queue[idx],a=Math.min(4,Math.floor(idx/6));district(a);$("status").textContent=areaFor(idx);$("progress").textContent=idx;$("reveal-seat").textContent=seat;$("reveal-name").textContent=name;$("reveal-area").textContent=areaFor(idx);$("reveal").classList.add("show");$("castle").style.transform="translateX(-50%) scale(1.045)";tone(392+a*82,.28,"triangle",.055);timer=setTimeout(()=>{results[seat]=name;$("reveal").classList.remove("show");$("progress").textContent=++idx;$("castle").style.transform="translateX(-50%) scale(1)";tone(660,.18);timer=setTimeout(reveal,560)},1500)}
+function finish(){running=false;paused=false;$("pause").hidden=true;$("show-map").hidden=false;$("status").textContent="THE MAGIC IS COMPLETE";$("progress").textContent="27";renderMap();setTimeout(()=>$("map-modal").classList.add("show"),400);tone(784,.45);setTimeout(()=>tone(988,.5),170);setTimeout(()=>tone(1175,.7),340)}
+function start(){clearTimeout(timer);results=createAssignment();queue=seats.map(s=>results[s]);idx=0;paused=false;running=true;$("title").style.display="none";$("map-modal").classList.remove("show");$("show-map").hidden=true;$("pause").hidden=false;$("pause").textContent="PAUSE";$("pause-cover").classList.remove("show");$("progress").textContent="0";$("status").textContent="WELCOME, GUESTS";district(0);reveal()}
+$("enter").addEventListener("click",start);
+$("pause").addEventListener("click",()=>{if(!running)return;paused=!paused;$("pause").textContent=paused?"RESUME":"PAUSE";$("pause-cover").classList.toggle("show",paused);if(!paused){clearTimeout(timer);reveal()}});
+$("show-map").addEventListener("click",()=>{$("map-modal").classList.add("show");renderMap()});
+$("close-map").addEventListener("click",()=>$("map-modal").classList.remove("show"));
+$("redraw").addEventListener("click",start);
+$("sound").addEventListener("click",()=>{muted=!muted;$("sound").textContent=muted?"♫ SOUND OFF":"♫ SOUND ON";if(!muted)tone(660)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("map-modal").classList.remove("show");if(e.key.toLowerCase()==="f"&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})});
 renderMap();
 })();
 </script>
